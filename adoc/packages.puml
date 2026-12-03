@@ -1,0 +1,70 @@
+@startuml packages
+!include <C4/C4_Component>
+' Package dependencies of the clean-application Maven module, drawn as a C4 Component diagram.
+' - each Component(...) is one Java package: its 3rd argument is the exact package name
+' - each Rel(a, b) means "some class in package a uses a class in package b"
+' Kept true by PackageDiagramTest: a missing box/arrow, or an arrow that no longer exists, fails the build.
+' Red arrows point against the Clean Architecture direction (the domain must not depend outward).
+
+LAYOUT_TOP_DOWN()
+HIDE_STEREOTYPE()
+AddRelTag("violation", $lineColor="red", $textColor="red")
+
+title Package dependencies of clean-application
+
+Component(root, "root", "victor.training.clean", "Spring Boot app, generated ApiClient")
+Component(auth, "auth", "victor.training.clean.auth")
+Component(vsa, "vsa", "victor.training.clean.vsa", "Vertical Slice experiments")
+Component(infra, "infra", "victor.training.clean.infra", "Adapters to external systems")
+
+Boundary(applicationLayer, "application", "layer") {
+  Component(application, "application", "victor.training.clean.application")
+  Component(controller, "controller", "victor.training.clean.application.controller")
+  Component(consumer, "consumer", "victor.training.clean.application.consumer")
+  Component(appService, "service", "victor.training.clean.application.service")
+  Component(mapper, "mapper", "victor.training.clean.application.mapper")
+  Component(dto, "dto", "victor.training.clean.application.dto")
+  Component(spring, "spring", "victor.training.clean.application.spring")
+}
+
+Boundary(domainLayer, "domain", "layer") {
+  Component(domain, "domain", "victor.training.clean.domain")
+  Component(domainService, "service", "victor.training.clean.domain.service")
+  Component(repo, "repo", "victor.training.clean.domain.repo")
+  Component(model, "model", "victor.training.clean.domain.model")
+}
+
+Rel(root, auth, "")
+
+Rel(controller, dto, "")
+Rel(controller, appService, "")
+Rel(controller, model, "")
+Rel(controller, repo, "")
+
+Rel(appService, application, "")
+Rel(appService, dto, "")
+Rel(appService, model, "")
+Rel(appService, repo, "")
+Rel(appService, domainService, "")
+
+Rel(mapper, dto, "")
+Rel(mapper, model, "")
+
+Rel(dto, model, "")
+
+Rel(spring, domain, "")
+Rel(spring, model, "")
+Rel(spring, repo, "")
+
+Rel(domainService, model, "")
+
+Rel(repo, model, "")
+Rel(repo, dto, "", $tags="violation")
+
+Rel(infra, root, "")
+Rel(infra, model, "")
+Rel(infra, domainService, "implements port")
+
+Rel(vsa, model, "")
+Rel(vsa, repo, "")
+@enduml
