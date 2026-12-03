@@ -17,7 +17,7 @@ import victor.training.clean.domain.model.Customer;
 import victor.training.clean.domain.repo.CustomerRepo;
 import victor.training.clean.domain.repo.CustomerSearchQuery;
 import victor.training.clean.domain.service.NotificationService;
-import victor.training.clean.infra.AnafClient;
+import victor.training.clean.domain.service.AnafClient;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
