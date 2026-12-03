@@ -3,6 +3,7 @@ package victor.training.clean.application.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.fge.jsonpatch.JsonPatch;
+import io.micrometer.core.annotation.Timed;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -36,6 +37,7 @@ public class CustomerApplicationService {
   private final AnafClient anafClient;
   private final ObjectMapper jacksonObjectMapper;
 
+//  @Timed(percentiles = {0.5, 0.95}, histogram = true) // ❤️Micrometer metrics
   public List<CustomerSearchResult> search(CustomerSearchCriteria searchCriteria) {
     return customerSearchQuery.search(searchCriteria);
   }
