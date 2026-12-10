@@ -1,0 +1,7 @@
+# Architecture Decisions
+
+| Decision                                         | Why                                                                               | Rejected alternative                                     | Trade-offs                                                                           |
+|--------------------------------------------------|-----------------------------------------------------------------------------------|----------------------------------------------------------|--------------------------------------------------------------------------------------|
+| No Lombok `@Data` on `@Entity`                   | equals/hashCode/toString trigger lazy-loading; hashCode changes when `@Id` is set | `@Data` on entities (setters encourage an anemic model)  | ➕ no lazy-load surprises, more thought-out entities<br>➖ more handwritten code      |
+| REST controllers use DTOs, never domain entities | Keeps the API stable while the domain changes; no leaked fields or lazy graphs    | Expose `..domain..` classes over HTTP (coupling, leaks)  | ➕ versionable API, free to refactor the domain<br>➖ DTO types + mapping code       |
+| Search queries SELECT straight into DTOs         | Fetch only the columns needed; search has almost no logic to protect              | SELECT entities, then map them (extra JOINs and mapping) | ➕ faster, less boilerplate<br>➖ repo depends on API DTOs; logic may creep into DTOs |
