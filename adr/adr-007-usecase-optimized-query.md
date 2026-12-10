@@ -3,7 +3,7 @@ Search using Usecase-Optimized Query (CQRS)
 
 ## Status
 Accepted
-(Training Note: never delete and ADR; but can be `Supersed` it with a later ADR)
+(Training Note: never delete an ADR; but it can be `Superseded` by a later ADR)
 
 ## Context
 We are using an ORM (Hibernate/JPA). 
