@@ -1,0 +1,46 @@
+%% Packages of clean-application under victor.training.clean, and how they depend on each other.
+%% A package with sub-packages is the box around them. Red arrows = part of a dependency cycle.
+%% Kept in sync by PackageDiagramTest.
+flowchart LR
+  subgraph application["application"]
+    application_consumer["consumer"]
+    application_controller["controller"]
+    application_dto["dto"]
+    application_mapper["mapper"]
+    application_service["service"]
+    application_spring["spring"]
+  end
+  auth["auth"]
+  clean["clean"]
+  subgraph domain["domain"]
+    domain_model["model"]
+    domain_repo["repo"]
+    domain_service["service"]
+  end
+  infra["infra"]
+  vsa["vsa"]
+
+  application_controller --> application_dto
+  application_controller --> application_service
+  application_controller --> domain_model
+  application_controller --> domain_repo
+  application_dto --> domain_model
+  application_mapper --> application_dto
+  application_mapper --> domain_model
+  application_service --> application_dto
+  application_service --> domain_model
+  application_service --> domain_repo
+  application_service --> domain_service
+  application_service --> infra
+  application_spring --> domain
+  application_spring --> domain_model
+  application_spring --> domain_repo
+  clean --> auth
+  domain_repo --> application_dto
+  domain_repo --> domain_model
+  domain_service --> domain_model
+  domain_service --> infra
+  infra --> clean
+  infra --> domain_model
+  vsa --> domain_model
+  vsa --> domain_repo
