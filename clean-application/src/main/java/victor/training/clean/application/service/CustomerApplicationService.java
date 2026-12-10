@@ -14,6 +14,7 @@ import victor.training.clean.application.ApplicationService;
 import victor.training.clean.domain.model.AnafResult;
 import victor.training.clean.domain.model.Country;
 import victor.training.clean.domain.model.Customer;
+import victor.training.clean.domain.model.ShippingAddress;
 import victor.training.clean.domain.repo.CustomerRepo;
 import victor.training.clean.domain.repo.CustomerSearchQuery;
 import victor.training.clean.domain.service.NotificationService;
@@ -22,6 +23,7 @@ import victor.training.clean.infra.AnafClient;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Optional;
 
 import static java.util.Objects.requireNonNull;
 
@@ -48,6 +50,8 @@ public class CustomerApplicationService {
     boolean canReturnOrders = customer.isGoldMember() || customer.getLegalEntityCode().isEmpty();
 
     // boilerplate mapping code TODO move somewhere else
+    Optional<ShippingAddress> shippingAddress = Optional.ofNullable(customer.getShippingAddress());
+
     return CustomerDto.builder()
         .id(customer.getId())
         .name(customer.getName())
@@ -57,9 +61,9 @@ public class CustomerApplicationService {
         .createdDate(customer.getCreatedDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")))
         .gold(customer.isGoldMember())
 
-        .shippingAddressStreet(customer.getShippingAddressStreet())
-        .shippingAddressCity(customer.getShippingAddressCity())
-        .shippingAddressZip(customer.getShippingAddressZip())
+        .shippingAddressStreet(shippingAddress.map(ShippingAddress::street).orElse(null))
+        .shippingAddressCity(shippingAddress.map(ShippingAddress::city).orElse(null))
+        .shippingAddressZip(shippingAddress.map(ShippingAddress::zip).orElse(null))
 
         .canReturnOrders(canReturnOrders)
         .goldMemberRemovalReason(customer.getGoldMemberRemovalReason())
