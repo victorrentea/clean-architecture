@@ -21,3 +21,5 @@ Maven__junit_junit_4_11.xml
 vendor
 /clean-application/spy.log
 /app.json.log
+__pycache__
+.$*.bkp
