@@ -1,0 +1,5 @@
+# A PR touching this path must be approved by one of these owners.
+# Works in GitHub, GitLab, BitBucket ...
+
+/clean-application/src/test/resources/my-existing-openapi.json @victorrentea
+/clean-application/src/test/java/victor/training/clean/ArchitectureTest.java @victorrentea
