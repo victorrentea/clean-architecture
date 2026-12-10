@@ -36,7 +36,7 @@ import static org.assertj.core.api.Assertions.fail;
  * This test never rewrites the diagram: on failure it lists what to add, remove or recolour by hand.
  */
 class PackageDrawioDiagramTest {
-  private static final Path DIAGRAM = Path.of("src/main/java/victor/training/clean/package-dependencies.drawio.png");
+  private static final Path DIAGRAM = Path.of("../adoc/package-dependencies.drawio.png");
 
   private final PackageGraph code = new PackageGraph();
 

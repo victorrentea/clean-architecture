@@ -24,7 +24,7 @@ import static org.assertj.core.api.Assertions.fail;
  * On failure, the diagram as the code really is gets written to {@value #GENERATED}: diff it or copy it over.
  */
 class PackageDiagramTest {
-  private static final Path DIAGRAM = Path.of("src/main/java/victor/training/clean/package-dependencies.mmd");
+  private static final Path DIAGRAM = Path.of("../adoc/package-dependencies.mmd");
   private static final String GENERATED = "target/package-dependencies.mmd";
 
   private final PackageGraph code = new PackageGraph();
