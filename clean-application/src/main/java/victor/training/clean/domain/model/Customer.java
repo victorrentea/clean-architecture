@@ -5,12 +5,16 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import lombok.AccessLevel;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
+
+import static java.util.Objects.requireNonNull;
 
 //region Reasons to avoid @Data on Domain Model
 // Avoid @Data on Domain Model because:
@@ -60,21 +64,41 @@ public class Customer {
   public enum Status {
     DRAFT, VALIDATED, ACTIVE, DELETED
   }
-  private Status status;
+  @Setter(AccessLevel.NONE)
+  private Status status = Status.DRAFT;
+  @Setter(AccessLevel.NONE)
   private String validatedBy; // ⚠ Always not-null when status = VALIDATED or later
+
+  public void validate(String validatedBy) {
+    requireStatus(Status.DRAFT);
+    this.validatedBy = requireNonNull(validatedBy);
+    status = Status.VALIDATED;
+  }
+
+  public void activate() {
+    requireStatus(Status.VALIDATED);
+    status = Status.ACTIVE;
+  }
+
+  public void delete() {
+    requireStatus(Status.VALIDATED, Status.ACTIVE);
+    status = Status.DELETED;
+  }
+
+  private void requireStatus(Status... allowed) {
+    if (!List.of(allowed).contains(status)) {
+      throw new IllegalStateException("Customer " + id + " is " + status + ", expected " + List.of(allowed));
+    }
+  }
 }
 
 //region Code in the project might [not] follow the rule
-//class SomeCode {
-//  public void correct(Customer draftCustomer) {
-//    draftCustomer.setStatus(Customer.Status.VALIDATED);
-//    draftCustomer.setValidatedBy("currentUser"); // from token/session..
-//  }
-//  public void incorrect(Customer draftCustomer) {
-//    draftCustomer.setStatus(Customer.Status.VALIDATED);
-//  }
-//  public void activate(Customer draftCustomer) {
-//    draftCustomer.setStatus(Customer.Status.ACTIVE);
-//  }
-//}
+class SomeCode {
+  public void validate(Customer draftCustomer) {
+    draftCustomer.validate("currentUser"); //✅ from token/session..
+  }
+  public void activate(Customer validatedCustomer) {
+    validatedCustomer.activate();
+  }
+}
 //endregion

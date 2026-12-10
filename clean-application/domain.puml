@@ -13,7 +13,7 @@ class Country <<Entity>>  {
 }
 
 
-class Customer {
+class Customer <<Entity>>  {
 	{field} +createdByUsername : String
 	{field} +createdDate : LocalDate
 	{field} +discountedVat : boolean
@@ -23,7 +23,7 @@ class Customer {
 	{field} +@Id id : Long
 	{field} +legalEntityCode : String
 	{field} +name : String
-	{field} +validatedBy : String
+	{field} -validatedBy : String
 }
 
 
