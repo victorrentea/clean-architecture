@@ -5,6 +5,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDate;
 import java.util.Optional;
@@ -17,8 +19,9 @@ import java.util.Optional;
 //endregion
 
 @Entity // ORM (2)
-@Data // = @Getter + @Setter + @ToString + @EqualsAndHashCode (1)
+//@Data // = @Getter + @Setter + @ToString(lazy loading child lists⚠️) + @EqualsAndHashCode(includes @Id⚠️) (1)
 // 💙 Domain Model Entity - backbone of your core complexity
+@Getter @Setter
 public class Customer {
   @Id
   @GeneratedValue
