@@ -49,8 +49,12 @@ public class Customer {
     return Optional.ofNullable(legalEntityCode);
   }
 
+  public boolean isNaturalPerson() {
+    return legalEntityCode == null;
+  }
+
   public boolean canReturnOrders() {
-    return goldMember || legalEntityCode == null;
+    return goldMember || isNaturalPerson();
   }
 
   public enum Status {
