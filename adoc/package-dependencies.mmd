@@ -39,8 +39,8 @@ flowchart LR
   domain_repo --> application_dto
   domain_repo --> domain_model
   domain_service --> domain_model
-  domain_service --> infra
   infra --> clean
   infra --> domain_model
+  infra --> domain_service
   vsa --> domain_model
   vsa --> domain_repo
