@@ -13,7 +13,7 @@ import victor.training.clean.domain.repo.CustomerRepo;
 import java.time.format.DateTimeFormatter;
 
 @RequiredArgsConstructor
-//@RestController
+@RestController
 public class GetCustomerByIdUseCase {
   private final CustomerRepo customerRepo;
 
@@ -28,7 +28,7 @@ public class GetCustomerByIdUseCase {
       String goldMemberRemovalReason) {
   }
 
-  @GetMapping("customer/{id}/vsa")
+  @GetMapping("customer/{id}/vsa") // or @KafkaListener
   public GetCustomerByIdResponse findById(@PathVariable long id) {
       Customer customer = customerRepo.findById(id).orElseThrow();
       return GetCustomerByIdResponse.builder()
