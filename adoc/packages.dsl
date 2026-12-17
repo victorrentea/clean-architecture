@@ -85,6 +85,16 @@ workspace "Clean Architecture" "Package dependencies of clean-application" {
       autoLayout tb
     }
 
+    component system.app "domain" "Only the arrows entering or leaving the domain layer" {
+      # the domain packages, plus every package that uses them or is used by them
+      include "element.tag==Domain"
+      include "->element.tag==Domain->"
+      # ...then drop the arrows that do not cross the domain boundary: those outside it, and those inside it
+      exclude "relationship.source==element.tag!=Domain && relationship.destination==element.tag!=Domain"
+      exclude "relationship.source==element.tag==Domain && relationship.destination==element.tag==Domain"
+      autoLayout tb
+    }
+
     styles {
       element "Element" {
         background #85bbf0
