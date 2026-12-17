@@ -95,6 +95,25 @@
             <version>3.9.1</version>
             <scope>test</scope>
         </dependency>
+        <!-- C4 model as code (adoc/packages.dsl), kept true by PackageC4ModelTest. 5.x = last line built for Java 17 -->
+        <dependency>
+            <groupId>com.structurizr</groupId>
+            <artifactId>structurizr-dsl</artifactId>
+            <version>5.0.3</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.structurizr</groupId>
+            <artifactId>structurizr-export</artifactId>
+            <version>5.0.3</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>net.sourceforge.plantuml</groupId>
+            <artifactId>plantuml</artifactId>
+            <version>1.2026.10</version>
+            <scope>test</scope>
+        </dependency>
 
         <dependency>
             <groupId>org.openapitools.openapidiff</groupId>
