@@ -46,8 +46,12 @@ public class Customer {
     return Optional.ofNullable(legalEntityCode);
   }
 
+  public boolean isNaturalPerson() { // business term: a person, not a company (no legal entity code)
+    return legalEntityCode == null;
+  }
+
   public boolean canReturnOrders() {
-    return goldMember || legalEntityCode == null;
+    return goldMember || isNaturalPerson();
   }
 
   public enum Status {
@@ -58,16 +62,16 @@ public class Customer {
 }
 
 //region Code in the project might [not] follow the rule
-//class SomeCode {
-//  public void correct(Customer draftCustomer) {
-//    draftCustomer.setStatus(Customer.Status.VALIDATED);
-//    draftCustomer.setValidatedBy("currentUser"); // from token/session..
-//  }
-//  public void incorrect(Customer draftCustomer) {
-//    draftCustomer.setStatus(Customer.Status.VALIDATED);
-//  }
-//  public void activate(Customer draftCustomer) {
-//    draftCustomer.setStatus(Customer.Status.ACTIVE);
-//  }
-//}
+class SomeCode {
+  public void correct(Customer draftCustomer) {
+    draftCustomer.setStatus(Customer.Status.VALIDATED);
+    draftCustomer.setValidatedBy("currentUser"); // from token/session..
+  }
+  public void incorrect(Customer draftCustomer) {
+    draftCustomer.setStatus(Customer.Status.VALIDATED);
+  }
+  public void activate(Customer draftCustomer) {
+    draftCustomer.setStatus(Customer.Status.ACTIVE);
+  }
+}
 //endregion

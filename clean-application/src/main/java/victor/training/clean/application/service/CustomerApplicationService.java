@@ -92,7 +92,7 @@ public class CustomerApplicationService {
     }
 
     // enrich data from external API
-    if (customer.getLegalEntityCode().isPresent()) {
+    if (!customer.isNaturalPerson()) {
       if (customerRepo.existsByLegalEntityCode(customer.getLegalEntityCode().get())) {
         throw new IllegalArgumentException("Company already registered");
       }
