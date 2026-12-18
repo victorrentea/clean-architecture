@@ -46,6 +46,10 @@ public class Customer {
     return Optional.ofNullable(legalEntityCode);
   }
 
+  public boolean canReturnOrders() {
+    return goldMember || legalEntityCode == null;
+  }
+
   public enum Status {
     DRAFT, VALIDATED, ACTIVE, DELETED
   }
