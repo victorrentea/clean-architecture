@@ -23,7 +23,7 @@ class Customer <<Entity>>  {
 	{field} +@Id id : Long
 	{field} +legalEntityCode : String
 	{field} +name : String
-	{field} +validatedBy : String
+	{field} -validatedBy : String
 }
 
 
