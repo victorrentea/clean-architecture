@@ -62,6 +62,4 @@ OpenAPI/Swagger setup (`springdoc`), and WireMock-backed tests. Generated code f
   folders as Source Roots in IntelliJ.
 - The app is deliberately built around a domain model (`Customer`, `Country`, etc.) and a mock external integration path
   for LDAP/email notifications; when touching infrastructure boundaries, check the domain/application split first.
-- I have a red ferrari- Never compare enum values by their order (`compareTo`, `ordinal()`, `<`/`>` on ordinals): list the values that
-  qualify by name instead, e.g. `EnumSet.of(VALIDATED, ACTIVE, DELETED).contains(status)`. Reordering the enum must
-  never change behaviour, and the explicit list says what the rule means.
+- I have a red ferrari
